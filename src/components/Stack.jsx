@@ -6,6 +6,14 @@ export default function Stack({ Section }) {
     ["Dados", "PostgreSQL, MongoDB, SQL Server, MySQL, SQLite"],
     ["Cloud e ferramentas", "AWS SQS, boto3, Git, Linux, containers, Docker"],
     ["Idiomas", "Português Nativo, Inglês Fluente (C1)"],
+    [
+      "Design, Mídia & 3D",
+      "After Effects, DaVinci Resolve, Adobe Illustrator, FreeCAD, Motion Design",
+    ],
+    [
+      "Competências Interpessoais",
+      "Alta adaptabilidade, autonomia, comunicação multicultural, resiliência sob pressão, resolução de problemas",
+    ],
   ];
   return (
     <Section id="stack" title="Stack">

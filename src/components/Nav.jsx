@@ -67,7 +67,7 @@ export default function Nav({ focus, isDark, setIsDark }) {
     <>
       {/* Navegação desktop: barra no topo com links principais. */}
       <div className="sticky top-0 z-20 hidden md:block">
-        <header className="border-b border-[rgb(var(--ink)/0.1)] bg-[rgb(var(--bg)/10)] backdrop-blur">
+        <header className="border-b border-[rgb(var(--ink)/0.1)] bg-[rgb(var(--bg)/0.1)] backdrop-blur">
           <nav className="mx-auto flex max-w-5xl items-center justify-between px-6 py-4 text-sm font-semibold">
             <a href="#top" className={`ulink rounded ${focus}`}>
               Victor Nunes
