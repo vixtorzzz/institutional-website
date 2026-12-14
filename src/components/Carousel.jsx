@@ -48,7 +48,7 @@ export default function Carousel({
                 />
               ) : (
                 <span className="absolute inset-0 grid place-items-center text-sm font-semibold text-white/80">
-                  Adicione imagem ou vídeo
+                  ...
                 </span>
               )}
             </div>

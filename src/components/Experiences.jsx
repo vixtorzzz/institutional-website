@@ -45,7 +45,7 @@ export default function Experiences({ Section }) {
       period: "abr. 2019 – nov. 2019",
       points: [
         "Nova versão do sistema da secretaria, em PHP, Ext JS e SQL Server.",
-        "Desenvolvimento de sistemas full-stack e rotinas de e-mail>",
+        "Desenvolvimento de sistemas full-stack e rotinas de e-mail.",
       ],
     },
   ];
