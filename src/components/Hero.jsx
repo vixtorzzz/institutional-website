@@ -3,8 +3,8 @@ function Hero({ focus }) {
     name: "Victor Luis Nunes Silva",
     role: "Desenvolvedor Full-Stack | Python | React | Piloto Drone FPV",
     intro: [
-      "Sou desenvolvedor full-stack com foco em backend Python e Front-end React. Trabalho com APIs REST, microsserviços e processamento assíncrono, UX responsivas e modernas.",
-      "Com experiência de 1 ano e 7 meses na Exterior, onde desenvolvi inglês fluente (Certificado IELTS Avançado C1). Hoje estou cursando pós-graduação em Drones e Tecnologias Aplicadas ao Monitoramento Ambiental.",
+      "Sou desenvolvedor Full-Stack, com foco em Backend Python e Front-end React. Tenho experiência no desenvolvimento de APIs REST, microsserviços e sistemas com processamento assíncrono, além da criação de interfaces modernas, responsivas e orientadas à experiência do usuário (UX).",
+      "Possuo 1 ano e 7 meses de experiência profissional internacional, período em que desenvolvi fluência em inglês (IELTS C1). Atualmente, curso pós-graduação em Drones e Tecnologias Aplicadas ao Monitoramento Ambiental, unindo tecnologia e inovação a soluções ambientais.",
     ],
   };
 

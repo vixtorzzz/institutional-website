@@ -30,7 +30,7 @@ export default function Carousel({
       <div
         ref={track}
         onScroll={onScroll}
-        className="no-bar flex snap-x snap-mandatory gap-6 overflow-x-auto pb-4"
+        className="no-bar flex snap-x snap-mandatory gap-6 overflow-x-auto pb-4 pt-2"
       >
         {items.map((p) => (
           <article
@@ -39,7 +39,7 @@ export default function Carousel({
                 ${dark ? "border-[#EFF3F1]/20 bg-[#EFF3F1]/5" : "border-[rgb(var(--ink)/0.15)] bg-[rgb(var(--card)/0.7)] backdrop-blur"}
                 ${drone ? "bg-linear-to-r from-blue-500/20 via-pink-500/20 to-orange-500/20" : ""}`}
           >
-            <div className="card-media relative aspect-video overflow-hidden bg-linear-to-br from-[rgb(var(--moss))] to-[rgb(var(--accent))]">
+            <div className="card-media relative aspect-video overflow-hidden bg-linear-to-br from-[rgb(var(--moss))] to-[rgb(var(--accent))] ">
               {p.img ? (
                 <img
                   src={p.img}

@@ -1,12 +1,22 @@
 export default function Experiences({ Section }) {
   const JOBS = [
     {
+      company: "Autonômo",
+      role: "Desenvolvedor Full-Stack React & Python",
+      period: "nov. 2026 – Atualmente",
+      points: [
+        "Desenvolvimento de interfaces e aplicações web utilizando React.js e Tailwind CSS.",
+        "Desenvolvimento de APIs REST e backends utilizando Python e FastAPI.",
+        "Implementação de novas funcionalidades e integração entre frontend e backend.",
+      ],
+    },
+    {
       company: "QFlash",
       role: "Desenvolvedor Backend Python",
       period: "nov. 2021 – jul. 2023",
       points: [
-        "Desenvolvimento de APIs REST e microsserviços escaláveis com Python e FastAPI",
-        "Implementação de aproximadamente 30 funcionalidades",
+        "Desenvolvimento de APIs REST e microsserviços escaláveis com Python e FastAPI.",
+        "Implementação de aproximadamente 30 funcionalidades.",
         "Integração de processamento assíncrono com AWS SQS e boto3.",
       ],
     },
@@ -15,8 +25,8 @@ export default function Experiences({ Section }) {
       role: "Desenvolvedor Backend Python Jr.",
       period: "abr. 2021 – out. 2021",
       points: [
-        "Desenvolvimento de solução automatizada para migração integral de ambientes corporativos Microsoft Outlook para Google Workspace",
-        "Implementação de multithread, manipulação de bytes, arquivos temporários e buffers",
+        "Desenvolvimento de solução automatizada para migração integral de ambientes corporativos Microsoft Outlook para Google Workspace.",
+        "Implementação de multithread, manipulação de bytes, arquivos temporários e buffers.",
         "Otimização com concorrência e gerenciamento de recursos, 75% mais rápido.",
       ],
     },
@@ -35,7 +45,7 @@ export default function Experiences({ Section }) {
       period: "abr. 2019 – nov. 2019",
       points: [
         "Nova versão do sistema da secretaria, em PHP, Ext JS e SQL Server.",
-        "Desenvolvimento de sistemas full-stack e rotinas de e-mail",
+        "Desenvolvimento de sistemas full-stack e rotinas de e-mail>",
       ],
     },
   ];
@@ -59,12 +69,13 @@ export default function Experiences({ Section }) {
     [
       "OXFAM PHIBSBOROUGH",
       "mar. 2025 – mai. 2025",
-      "Caixa / Atendimento — Voluntário",
+      "Caixa e Atendimento — Voluntário",
     ],
   ];
+
   return (
     <>
-      <Section id="experiencia" title="Experiência">
+      <Section id="experiencia" title="Experiência Profissional">
         <ol className="space-y-10 border-l border-[rgb(var(--ink)/0.2)] pl-6 md:pl-10">
           {JOBS.map((j) => (
             <li key={j.company} className="group relative">

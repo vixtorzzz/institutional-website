@@ -4,7 +4,7 @@ export default function Stack({ Section }) {
     ["Backend", "FastAPI, Django, Flask, NestJS, REST, microsserviços"],
     ["Frontend", "React, Angular, Vue.js, Tailwind CSS"],
     ["Dados", "PostgreSQL, MongoDB, SQL Server, MySQL, SQLite"],
-    ["Cloud e ferramentas", "AWS SQS, boto3, Git, Linux, containers"],
+    ["Cloud e ferramentas", "AWS SQS, boto3, Git, Linux, containers, Docker"],
     ["Idiomas", "Português Nativo, Inglês Fluente (C1)"],
   ];
   return (

@@ -10,7 +10,7 @@ export default function Nav({ focus, isDark, setIsDark }) {
             {[
               ["#experiencia", "Experiência"],
               ["#drones", "LoopLab"],
-              ["#ti", "Desenvolvimeneto"],
+              ["#ti", "Desenvolvimento"],
               ["#contato", "Contato"],
             ].map(([h, l]) => (
               <a key={h} href={h} className={`ulink rounded ${focus}`}>

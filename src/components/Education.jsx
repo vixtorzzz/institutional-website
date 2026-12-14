@@ -5,14 +5,14 @@ export default function Education({ Section }) {
       "Pós-graduação, em andamento - Brasil",
     ],
     [
-      "Intermcâmbio de Inglês como segunda língua",
-      "SEDA College, 2015–2026 - Irlanda",
+      "Inglês como segunda língua (Advanced C1)",
+      "SEDA College, 2025–2026 - Irlanda",
     ],
     [
       "Análise e Desenvolvimento de Sistemas",
       "Faculdade Impacta de Tecnologia, 2018–2019 - Brasil",
     ],
-    ["Data Science e Machine Learning com Python", "SENAI, 2020–atual"],
+    ["Data Science com Python", "SENAI, 2021-2021 - Brasil"],
     ["Motion Design Essentials", "Layer Lemonade, 2024–2025 - Brasil"],
   ];
 
