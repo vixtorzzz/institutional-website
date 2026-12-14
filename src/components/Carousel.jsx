@@ -11,13 +11,15 @@ export default function Carousel({
   const track = useRef(null);
   const [i, setI] = useState(0);
   const go = (dir) => {
-    const t = track.current,
-      card = t.children[0].offsetWidth + 24;
+    const t = track.current;
+    if (!t?.children[0]) return;
+    const card = t.children[0].offsetWidth + 24;
     t.scrollBy({ left: dir * card, behavior: "smooth" });
   };
   const onScroll = () => {
-    const t = track.current,
-      card = t.children[0].offsetWidth + 24;
+    const t = track.current;
+    if (!t?.children[0]) return;
+    const card = t.children[0].offsetWidth + 24;
     setI(Math.round(t.scrollLeft / card));
   };
   const arrow =
@@ -35,7 +37,7 @@ export default function Carousel({
         {items.map((p) => (
           <article
             key={p.title}
-            className={`card w-[85%] shrink-0 snap-start overflow-hidden rounded-2xl border md:w-[calc(50%-12px)]
+            className={`card w-full min-w-0 shrink-0 snap-start overflow-hidden rounded-2xl border md:w-[calc(50%-12px)]
                 ${dark ? "border-[#EFF3F1]/20 bg-[#EFF3F1]/5" : "border-[rgb(var(--ink)/0.15)] bg-[rgb(var(--card)/0.7)] backdrop-blur"}
                 ${drone ? "bg-linear-to-r from-blue-500/20 via-pink-500/20 to-orange-500/20" : ""}`}
           >

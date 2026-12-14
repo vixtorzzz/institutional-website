@@ -9,13 +9,13 @@ function Hero({ focus }) {
   };
 
   return (
-    <div className="mx-auto grid max-w-5xl items-center gap-12 px-6 pb-8 pt-16 md:grid-cols-[1.25fr_1fr] md:pt-24">
+    <div className="mx-auto grid max-w-5xl items-center gap-8 px-4 pb-8 pt-12 sm:px-6 md:grid-cols-[1.25fr_1fr] md:gap-12 md:pt-24">
       <div>
         <p className="rise mb-4 font-semibold text-[rgb(var(--moss))]">
           {PROFILE.role}
         </p>
         <h1
-          className="rise text-5xl font-extrabold leading-[1.02] tracking-tight md:text-7xl"
+          className="rise text-4xl font-extrabold leading-[1.02] tracking-tight sm:text-5xl md:text-7xl"
           style={{ animationDelay: ".1s" }}
         >
           {PROFILE.name}

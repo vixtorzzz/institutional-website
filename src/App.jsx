@@ -43,9 +43,9 @@ function Reveal({ children, className = "" }) {
 
 function Section({ id, title, children }) {
   return (
-    <section id={id} className="mx-auto max-w-5xl px-6 py-16 md:py-24">
+    <section id={id} className="mx-auto max-w-5xl px-4 py-14 sm:px-6 md:py-24">
       <Reveal>
-        <h2 className={`mb-10 text-3xl font-bold tracking-tight md:text-4xl }`}>
+        <h2 className="mb-8 text-3xl font-bold tracking-tight sm:mb-10 md:text-4xl">
           {title}
         </h2>
         {children}
@@ -79,12 +79,13 @@ export default function App() {
 
   return (
     <div
+      id="top"
       className={`app relative min-h-screen text-[rgb(var(--ink))] antialiased ${isDark ? "theme-dark" : "theme-light"}`}
     >
       <CursorField dark={isDark} reduceMotion={reduceMotion} />
+      <Nav focus={FOCUS} isDark={isDark} setIsDark={setIsDark} />
 
-      <main id="top" className="relative z-10">
-        <Nav focus={FOCUS} isDark={isDark} setIsDark={setIsDark} />
+      <main className="relative z-10 pb-28 md:pb-0">
         <Hero focus={FOCUS} />
         <Experiences Section={Section} />
         <LoopLab Section={Section} isDark={isDark} Carousel={Carousel} />

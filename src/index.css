@@ -29,6 +29,14 @@ html {
   scroll-behavior: smooth;
 }
 
+body {
+  margin: 0;
+}
+
+.app {
+  overflow-x: clip;
+}
+
 .ulink {
   background: linear-gradient(currentColor, currentColor) 0 100% / 0 2px
     no-repeat;

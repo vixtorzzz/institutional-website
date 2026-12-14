@@ -22,7 +22,7 @@ export default function Education({ Section }) {
         {STUDY.map(([t, s]) => (
           <li
             key={t}
-            className="flex flex-wrap justify-between gap-x-6 gap-y-1 py-4 transition-all duration-300 hover:pl-3 hover:text-[rgb(var(--accent))] hover:backdrop-blur-2xl px-5"
+            className="flex flex-wrap justify-between gap-x-6 gap-y-1 px-5 py-4 transition-all duration-300 md:hover:pl-3 hover:text-[rgb(var(--accent))] hover:backdrop-blur-2xl"
           >
             <span className="font-semibold">{t}</span>
             <span className="opacity-65">{s}</span>

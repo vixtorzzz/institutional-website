@@ -99,7 +99,7 @@ export default function Experiences({ Section }) {
       </Section>
 
       <Section id="intercambio" title="Intercâmbio">
-        <dl className="mx-auto grid gap-x-10 gap-y-6 md:grid-cols-2 p-15 justify-center items-center backdrop-blur rounded-3xl shadow-[0_20px_50px_rgb(var(--accent)/0.25)]">
+        <dl className="mx-auto grid items-center justify-center gap-x-10 gap-y-6 rounded-3xl p-5 backdrop-blur shadow-[0_20px_50px_rgb(var(--accent)/0.25)] md:grid-cols-2 md:p-15">
           {EXCHANGE.map(([job, tempo, desc]) => (
             <div key={job}>
               <dt className="font-bold text-[rgb(var(--accent))]">{job}</dt>
