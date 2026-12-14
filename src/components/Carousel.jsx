@@ -1,6 +1,153 @@
-import { useState, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 
 /* Carrossel genérico: scroll-snap + setas + indicadores */
+
+const MEDIA_INTERVAL = 3000;
+
+function resolveMediaSource(source) {
+  const base = import.meta.env.BASE_URL;
+  if (
+    source.startsWith(base) ||
+    /^(?:[a-z][a-z\d+.-]*:|\/\/)/i.test(source)
+  ) {
+    return source;
+  }
+  return `${base}${source.replace(/^\/+/, "")}`;
+}
+
+function getMedia(item) {
+  const rawMedia = item.media ?? item.img;
+  const mediaList = Array.isArray(rawMedia)
+    ? rawMedia
+    : rawMedia
+      ? [rawMedia]
+      : [];
+
+  return mediaList.flatMap((entry) => {
+    const media = typeof entry === "string" ? { src: entry } : entry;
+    if (!media?.src || typeof media.src !== "string") return [];
+    const isVideo =
+      media.type === "video" ||
+      /\.(mp4|webm|ogg|mov)(?:[?#].*)?$/i.test(media.src);
+    return [
+      {
+        src: resolveMediaSource(media.src),
+        type: isVideo ? "video" : "image",
+        alt: media.alt || item.title,
+        poster: media.poster ? resolveMediaSource(media.poster) : undefined,
+      },
+    ];
+  });
+}
+
+function MediaLayer({ media, active, logo }) {
+  const videoRef = useRef(null);
+
+  useEffect(() => {
+    const video = videoRef.current;
+    if (!video) return undefined;
+
+    if (active) {
+      video.play().catch((error) => {
+        if (error.name !== "AbortError") {
+          console.error(
+            "Não foi possível reproduzir a mídia do carrossel.",
+            error,
+          );
+        }
+      });
+    } else {
+      video.pause();
+    }
+    return undefined;
+  }, [active]);
+
+  return (
+    <div
+      aria-hidden={!active}
+      className={`absolute inset-0 transition-opacity duration-700 ease-in-out motion-reduce:transition-none ${
+        active ? "opacity-100" : "opacity-0"
+      } ${logo ? "grid place-items-center" : ""}`}
+    >
+      {media.type === "video" ? (
+        <video
+          ref={videoRef}
+          src={media.src}
+          poster={media.poster}
+          muted
+          loop
+          playsInline
+          preload={active ? "auto" : "none"}
+          className="h-full w-full object-cover"
+        />
+      ) : (
+        <img
+          src={media.src}
+          alt={media.alt}
+          loading={active ? "eager" : "lazy"}
+          className={
+            logo
+              ? "h-24 w-24 object-contain md:h-32 md:w-32"
+              : "h-full w-full object-cover"
+          }
+        />
+      )}
+    </div>
+  );
+}
+
+function CardMedia({ item, drone }) {
+  const media = getMedia(item);
+  const mediaCount = media.length;
+  const [activeIndex, setActiveIndex] = useState(0);
+  const logo = item.mediaStyle === "logo";
+
+  useEffect(() => {
+    if (
+      mediaCount < 2 ||
+      window.matchMedia("(prefers-reduced-motion: reduce)").matches
+    ) {
+      return undefined;
+    }
+
+    const interval = window.setInterval(() => {
+      setActiveIndex((index) => (index + 1) % mediaCount);
+    }, MEDIA_INTERVAL);
+    return () => window.clearInterval(interval);
+  }, [mediaCount]);
+
+  const activeMedia = mediaCount ? activeIndex % mediaCount : -1;
+  const style = item.logoGradient
+    ? {
+        backgroundImage: `linear-gradient(135deg, ${item.logoGradient[0]}, ${item.logoGradient[1]})`,
+      }
+    : undefined;
+
+  return (
+    <div
+      className={`card-media relative aspect-video overflow-hidden ${
+        logo
+          ? "grid place-items-center"
+          : "bg-linear-to-br from-[rgb(var(--moss))] to-[rgb(var(--accent))]"
+      } ${drone ? "bg-linear-to-r from-blue-500/20 via-pink-500/20 to-orange-500/20" : ""}`}
+      style={style}
+    >
+      {media.map((entry, index) => (
+        <MediaLayer
+          key={`${entry.src}-${index}`}
+          media={entry}
+          active={index === activeMedia}
+          logo={logo}
+        />
+      ))}
+      {mediaCount === 0 && (
+        <span className="absolute inset-0 grid place-items-center text-sm font-semibold text-white/80">
+          ...
+        </span>
+      )}
+    </div>
+  );
+}
 
 export default function Carousel({
   items,
@@ -41,28 +188,19 @@ export default function Carousel({
                 ${dark ? "border-[#EFF3F1]/20 bg-[#EFF3F1]/5" : "border-[rgb(var(--ink)/0.15)] bg-[rgb(var(--card)/0.7)] backdrop-blur"}
                 ${drone ? "bg-linear-to-r from-blue-500/20 via-pink-500/20 to-orange-500/20" : ""}`}
           >
-            <div className="card-media relative aspect-video overflow-hidden bg-linear-to-br from-[rgb(var(--moss))] to-[rgb(var(--accent))] ">
-              {p.img ? (
-                <img
-                  src={p.img}
-                  alt={p.title}
-                  className="h-full w-full object-cover"
-                />
-              ) : (
-                <span className="absolute inset-0 grid place-items-center text-sm font-semibold text-white/80">
-                  ...
-                </span>
-              )}
-            </div>
-            <div className="p-6">
-              <span
-                className={`rounded-full px-3 py-1 text-xs font-semibold ${dark ? "bg-[#BFD8E6] text-[#10231F]" : "bg-[rgb(var(--accent)/0.1)] text-[rgb(var(--accent))]"}`}
+            {p.url ? (
+              <a
+                href={p.url}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label={`Abrir ${p.title} no GitHub`}
+                className="block h-full text-inherit"
               >
-                {p.tag}
-              </span>
-              <h3 className="mt-4 text-xl font-semibold">{p.title}</h3>
-              <p className="mt-2 leading-relaxed opacity-80">{p.text}</p>
-            </div>
+                <CardContent item={p} dark={dark} drone={drone} />
+              </a>
+            ) : (
+              <CardContent item={p} dark={dark} drone={drone} />
+            )}
           </article>
         ))}
       </div>
@@ -95,5 +233,22 @@ export default function Carousel({
         </div>
       </div>
     </div>
+  );
+}
+
+function CardContent({ item, dark, drone }) {
+  return (
+    <>
+      <CardMedia item={item} drone={drone} />
+      <div className="p-6">
+        <span
+          className={`rounded-full px-3 py-1 text-xs font-semibold ${dark ? "bg-[#BFD8E6] text-[#10231F]" : "bg-[rgb(var(--accent)/0.1)] text-[rgb(var(--accent))]"}`}
+        >
+          {item.tag}
+        </span>
+        <h3 className="mt-4 text-xl font-semibold">{item.title}</h3>
+        <p className="mt-2 leading-relaxed opacity-80">{item.text}</p>
+      </div>
+    </>
   );
 }

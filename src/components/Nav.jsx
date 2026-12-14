@@ -130,7 +130,7 @@ export default function Nav({ focus, isDark, setIsDark }) {
           inert={!menuOpen}
           className={`mb-3 overflow-hidden rounded-3xl bg-[rgb(var(--bg)/0.6)] shadow-[0_20px_60px_rgb(0_0_0/0.22)] backdrop-blur-2xl transition-[max-height,opacity,transform,margin,padding,border-width] duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] motion-reduce:transition-none ${
             menuOpen
-              ? "max-h-[32rem] translate-y-0 scale-100 border border-[rgb(var(--ink)/0.12)] p-4 opacity-100"
+              ? "max-h-128 translate-y-0 scale-100 border border-[rgb(var(--ink)/0.12)] p-4 opacity-100"
               : "pointer-events-none mb-0 max-h-0 translate-y-3 scale-[0.96] border-0 p-0 opacity-0"
           }`}
         >

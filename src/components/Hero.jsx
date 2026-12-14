@@ -54,7 +54,6 @@ function Hero({ focus }) {
         style={{ animationDelay: ".3s" }}
       >
         <div className="absolute inset-0 translate-x-3 translate-y-3 rounded-3xl border-2 border-[rgb(var(--accent))] transition-transform duration-300 group-hover:translate-x-5 group-hover:translate-y-5" />
-        {/* Coloque profile_bw.jpg na pasta public/ */}
         <img
           src={`${import.meta.env.BASE_URL}img/profile_img.jpg`}
           alt="Foto de Victor Nunes"
