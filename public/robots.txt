@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://vixtorzzz.github.io/institutional-website/sitemap.xml
