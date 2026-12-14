@@ -4,13 +4,13 @@ export default function LoopLab({ Section, isDark, Carousel }) {
       tag: "Monitoramento ambiental",
       title: "Projeto IBAMA Amazonas",
       text: "Monitoramento aéreo de áreas afetadas por queimadas, identificação de focos de calor e apoio à avaliação de áreas de risco e preservação ambiental.",
-      img: "/img/drone_forest_fire.jpg",
+      img: `${import.meta.env.BASE_URL}img/drone_forest_fire.jpg`,
     },
     {
       tag: "Produção audiovisual FPV",
       title: "Drift Brasil",
       text: "Captação de imagens aéreas imersivas em eventos de automobilismo, acompanhando manobras e veículos em movimento para produzir perspectivas dinâmicas e cinematográficas.",
-      img: "/img/drift_fpv_shot.jpg",
+      img: `${import.meta.env.BASE_URL}img/drift_fpv_shot.jpg`,
     },
   ];
 
