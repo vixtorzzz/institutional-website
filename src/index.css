@@ -1,0 +1,116 @@
+@import url("https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,800&display=swap");
+@import "tailwindcss";
+
+.app {
+  font-family: "Bricolage Grotesque", system-ui, sans-serif;
+}
+
+.theme-light {
+  --bg: 239 243 241;
+  --ink: 16 35 31;
+  --accent: 34 80 232;
+  --moss: 62 107 82;
+  --card: 255 255 255;
+  --panel: 16 35 31;
+  --onaccent: 255 255 255;
+}
+
+.theme-dark {
+  --bg: 11 23 21;
+  --ink: 232 240 237;
+  --accent: 108 140 255;
+  --moss: 143 190 160;
+  --card: 22 40 37;
+  --panel: 22 48 44;
+  --onaccent: 11 23 21;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+.ulink {
+  background: linear-gradient(currentColor, currentColor) 0 100% / 0 2px
+    no-repeat;
+  transition:
+    background-size 0.3s,
+    color 0.2s;
+}
+
+.ulink:hover,
+.ulink:focus-visible {
+  background-size: 100% 2px;
+  color: rgb(var(--accent));
+}
+
+.btn {
+  transition:
+    transform 0.2s,
+    box-shadow 0.2s,
+    background-color 0.2s,
+    color 0.2s,
+    border-color 0.2s;
+}
+
+.btn:hover:not(:disabled) {
+  transform: translateY(-3px);
+  box-shadow: 0 12px 24px -10px rgb(var(--accent) / 0.55);
+}
+
+.btn:active:not(:disabled) {
+  transform: translateY(0) scale(0.96);
+}
+.card {
+  transition:
+    transform 0.3s,
+    box-shadow 0.3s;
+  cursor: pointer;
+}
+
+.card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 24px 25px -28px rgb(var(--accent) / 0.45);
+}
+
+.card-media {
+  transition: filter 0.3s;
+}
+
+.card:hover .card-media {
+  filter: saturate(1.3) brightness(1.05);
+}
+
+.no-bar {
+  scrollbar-width: none;
+}
+
+.no-bar::-webkit-scrollbar {
+  display: none;
+}
+
+.rise {
+  opacity: 0;
+  animation: rise 0.8s cubic-bezier(0.2, 0.7, 0.2, 1) forwards;
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(28px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .rise {
+    animation: none;
+    opacity: 1;
+  }
+}

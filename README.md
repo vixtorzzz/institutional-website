@@ -1,16 +1,98 @@
-# React + Vite
+# Institutional Website - Victor Nunes / LoopLab FPV
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+<p align="center">
+  **Um site institucional moderno, desenvolvido com foco em design, identidade visual e experiência do usuário.**
+</p>
 
-Currently, two official plugins are available:
+<p align="center">
+  <img src="https://img.shields.io/badge/React-2026-61DAFB?style=for-the-badge&logo=react&logoColor=white" alt="React" />
+  <img src="https://img.shields.io/badge/Vite-Development-646CFF?style=for-the-badge&logo=vite&logoColor=white" alt="Vite" />
+</p>
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+---
 
-## React Compiler
+## Sobre o projeto
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+O **Institutional Website** é meu projeto pessoal de apresentação profissional, desenvolvido para centralizar minha trajetória, experiências, habilidades e informações relevantes do meu currículo em um único lugar.
 
-## Expanding the ESLint configuration
+A plataforma funciona como um hub profissional, reunindo meus principais contatos, canais de comunicação e perfis nas redes sociais, facilitando o acesso às minhas informações e minha conexão com oportunidades.
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+## Tecnologias
+
+- **React** — construção de interfaces através de componentes.
+- **TailwindCSS** — estilização, design responsivo e personalização visual.
+- **Vite** — ambiente de desenvolvimento e build.
+- **JavaScript** — lógica e funcionalidades da aplicação.
+
+## Executando localmente
+
+**1. Clone o repositório**
+
+```bash
+git clone https://github.com/vixtorzzz/institutional-website.git
+```
+
+**2. Acesse a pasta**
+
+```bash
+cd institutional-website
+```
+
+**3. Instale as dependências**
+
+```bash
+npm install
+```
+
+**4. Inicie o servidor de desenvolvimento**
+
+```bash
+npm run dev
+```
+
+## Build de produção
+
+Para gerar a versão otimizada da aplicação:
+
+```bash
+npm run build
+```
+
+Para visualizar a build localmente:
+
+```bash
+npm run preview
+```
+
+## Estrutura do projeto
+
+A organização dos arquivos segue a estrutura de uma aplicação React com Vite.
+
+```text
+institutional-website/
+├── public/
+├── src/
+│   ├── assets/
+│   ├── components/
+│   ├── App.jsx
+│   └── main.jsx
+├── index.html
+├── package.json
+└── vite.config.js
+```
+
+_Estrutura ilustrativa, sujeita à organização atual dos arquivos._
+
+## Autor
+
+**Victor Nunes**
+
+Desenvolvedor e Piloto FPV interessado em tecnologia, desenvolvimento web e criação de experiências digitais.
+
+- GitHub: [@vixtorzzz](https://github.com/vixtorzzz)
+
+---
+
+<p align="center">
+  Desenvolvido por <strong>Victor Nunes</strong>.
+</p>
