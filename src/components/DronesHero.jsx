@@ -38,13 +38,13 @@ function DronesHero({ focus }) {
         >
           <a
             href="#looplab"
-            className={`btn rounded-full backdrop-blur-xs border border-[rgb(var(--ink)/0.3)] px-6 py-3 text-sm font-semibold hover:border-[rgb(var(--accent))] hover:bg-[rgb(var(--accent))] text-orange-500 hover:text-[rgb(var(--onaccent))] ${focus}`}
+            className={`btn rounded-full backdrop-blur-sm border border-[rgb(var(--ink)/0.3)] px-6 py-3 text-sm font-semibold hover:border-[rgb(var(--accent))] hover:bg-[rgb(var(--accent))] text-orange-500 hover:text-[rgb(var(--onaccent))] ${focus}`}
           >
             LoopLab FPV
           </a>
           <a
             href="#envlab"
-            className={`btn rounded-full backdrop-blur-xs border border-[rgb(var(--ink)/0.3)] px-6 py-3 text-sm font-semibold hover:border-[rgb(var(--accent))] hover:bg-[rgb(var(--accent))] text-green-500 hover:text-[rgb(var(--onaccent))] ${focus}`}
+            className={`btn rounded-full backdrop-blur-sm border border-[rgb(var(--ink)/0.3)] px-6 py-3 text-sm font-semibold hover:border-[rgb(var(--accent))] hover:bg-[rgb(var(--accent))] text-green-500 hover:text-[rgb(var(--onaccent))] ${focus}`}
           >
             EnvLab Solutions
           </a>
