@@ -1,7 +1,7 @@
-export default function Experiences({ Section }) {
-  const JOBS = [
+export default function Experiences({ SectionComponent }) {
+  const professionalExperiences = [
     {
-      company: "Autonômo",
+      company: "Autônomo",
       role: "Desenvolvedor Full-Stack React & Python",
       period: "nov. 2026 – Atualmente",
       points: [
@@ -50,7 +50,7 @@ export default function Experiences({ Section }) {
     },
   ];
 
-  const EXCHANGE = [
+  const exchangeExperiences = [
     [
       "APOLLO SCHOOL",
       "jan. 2026 – mar. 2026",
@@ -64,7 +64,7 @@ export default function Experiences({ Section }) {
     [
       "TEELING WHISKEY DISTILLERY",
       "mai. 2025 – set. 2026",
-      "Barista / Back-Bar Staff",
+      "Barista / auxiliar de atendimento no bar",
     ],
     [
       "OXFAM PHIBSBOROUGH",
@@ -75,42 +75,42 @@ export default function Experiences({ Section }) {
 
   return (
     <>
-      <Section id="experiencia" title="Experiência Profissional">
+      <SectionComponent id="experiencia" title="Experiência Profissional">
         <ol className="space-y-10 border-l border-[rgb(var(--ink)/0.2)] pl-6 md:pl-10">
-          {JOBS.map((j) => (
-            <li key={j.company} className="group relative">
+          {professionalExperiences.map((experience) => (
+            <li key={experience.company} className="group relative">
               <span className="absolute -left-7.75 top-2 h-2.5 w-2.5 rounded-full bg-[rgb(var(--accent))] transition-transform duration-300 group-hover:scale-[2.2] md:-left-11.75" />
               <div className="flex flex-wrap items-baseline justify-between gap-x-4">
                 <h3 className="text-xl font-semibold">
-                  {j.role}, {j.company}
+                  {experience.role}, {experience.company}
                 </h3>
                 <span className="text-sm text-[rgb(var(--ink)/0.6)]">
-                  {j.period}
+                  {experience.period}
                 </span>
               </div>
               <ul className="mt-3 max-w-2xl list-disc space-y-1.5 pl-5 leading-relaxed text-[rgb(var(--ink)/0.85)]">
-                {j.points.map((p) => (
-                  <li key={p}>{p}</li>
+                {experience.points.map((point) => (
+                  <li key={point}>{point}</li>
                 ))}
               </ul>
             </li>
           ))}
         </ol>
-      </Section>
+      </SectionComponent>
 
-      <Section id="intercambio" title="Intercâmbio">
+      <SectionComponent id="intercambio" title="Intercâmbio">
         <dl className="mx-auto grid items-center justify-center gap-x-10 gap-y-6 rounded-3xl p-5 backdrop-blur shadow-[0_20px_50px_rgb(var(--accent)/0.25)] md:grid-cols-2 md:p-15">
-          {EXCHANGE.map(([job, tempo, desc]) => (
-            <div key={job}>
-              <dt className="font-bold text-[rgb(var(--accent))]">{job}</dt>
+          {exchangeExperiences.map(([company, period, description]) => (
+            <div key={company}>
+              <dt className="font-bold text-[rgb(var(--accent))]">{company}</dt>
               <dd className="mt-1 font-semibold text-[rgb(var(--ink)/0.85)]">
-                {tempo}
+                {period}
               </dd>
-              <dd className="mt-1 leading-relaxed">{desc}</dd>
+              <dd className="mt-1 leading-relaxed">{description}</dd>
             </div>
           ))}
         </dl>
-      </Section>
+      </SectionComponent>
     </>
   );
 }

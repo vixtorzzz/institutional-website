@@ -1,10 +1,9 @@
 import { useEffect, useRef, useState } from "react";
-import llFpvLogo from "../assets/LL_FPV.png";
 
 const SECTIONS = [
   ["#experiencia", "Experiência"],
   ["#intercambio", "Intercâmbio"],
-  ["#drones", "Drones / LoopLab"],
+  ["#drones", "Drones"],
   ["#ti", "Desenvolvimento"],
   ["#formacao", "Formação"],
   ["#stack", "Stack"],
@@ -13,9 +12,12 @@ const SECTIONS = [
 
 const WHATSAPP = "https://wa.me/5511924586936";
 
-export default function Nav({ focus, isDark, setIsDark }) {
+export default function Nav({
+  focus,
+  isDark: isDarkTheme,
+  setIsDark: setIsDarkTheme,
+}) {
   const [menuOpen, setMenuOpen] = useState(false);
-  const [logoFailed, setLogoFailed] = useState(false);
   const mobileNavRef = useRef(null);
 
   useEffect(() => {
@@ -36,9 +38,9 @@ export default function Nav({ focus, isDark, setIsDark }) {
 
   const themeButton = (
     <button
-      onClick={() => setIsDark((dark) => !dark)}
-      aria-label={isDark ? "Ativar modo claro" : "Ativar modo escuro"}
-      aria-pressed={isDark}
+      onClick={() => setIsDarkTheme((isDark) => !isDark)}
+      aria-label={isDarkTheme ? "Ativar modo claro" : "Ativar modo escuro"}
+      aria-pressed={isDarkTheme}
       className={`btn group grid h-9 w-9 shrink-0 cursor-pointer place-items-center rounded-full border border-[rgb(var(--ink)/0.3)] hover:border-[rgb(var(--accent))] hover:text-[rgb(var(--accent))] ${focus}`}
     >
       <svg
@@ -51,7 +53,7 @@ export default function Nav({ focus, isDark, setIsDark }) {
         strokeLinejoin="round"
         aria-hidden="true"
       >
-        {isDark ? (
+        {isDarkTheme ? (
           <>
             <circle cx="12" cy="12" r="4" />
             <path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4" />
@@ -88,7 +90,7 @@ export default function Nav({ focus, isDark, setIsDark }) {
 
       {/* Marca mobile estática antes da introdução. */}
       <div className="relative z-10 mx-auto max-w-5xl px-4 sm:px-6 md:hidden">
-        <div className="flex items-center justify-between border-b border-[rgb(var(--ink)/0.12)] py-5">
+        <div className="flex items-center justify-start border-b border-[rgb(var(--ink)/0.12)] py-5">
           <a
             href="#top"
             aria-label="Victor Nunes"
@@ -98,23 +100,6 @@ export default function Nav({ focus, isDark, setIsDark }) {
             <br />
             Nunes
           </a>
-          <div className="flex items-center gap-4">
-            <span
-              aria-hidden="true"
-              className="h-10 w-px bg-[rgb(var(--ink)/0.2)]"
-            />
-            <a
-              href="#drones"
-              aria-label="Ir para LoopLab FPV"
-              className={`block h-14 w-14 overflow-hidden rounded-full ${focus} backdrop-blur`}
-            >
-              <img
-                src={llFpvLogo}
-                alt=""
-                className="h-full w-full object-cover opacity-70"
-              />
-            </a>
-          </div>
         </div>
       </div>
 
@@ -174,27 +159,6 @@ export default function Nav({ focus, isDark, setIsDark }) {
             Victor
             <br />
             Nunes
-          </a>
-          <a
-            href="#drones"
-            onClick={() => setMenuOpen(false)}
-            aria-label="Ir para LoopLab FPV"
-            className={`grid h-11 w-11 shrink-0 place-items-center overflow-hidden rounded-full ${focus}`}
-          >
-            {!logoFailed ? (
-              <img
-                src={llFpvLogo}
-                alt=""
-                className="h-full w-full object-cover opacity-70"
-                onError={() => setLogoFailed(true)}
-              />
-            ) : (
-              <span className="text-[10px] font-extrabold leading-none text-[rgb(var(--bg))]">
-                LL
-                <br />
-                FPV
-              </span>
-            )}
           </a>
           <button
             type="button"

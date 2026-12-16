@@ -156,18 +156,23 @@ export default function Carousel({
   focus,
 }) {
   const track = useRef(null);
-  const [i, setI] = useState(0);
-  const go = (dir) => {
-    const t = track.current;
-    if (!t?.children[0]) return;
-    const card = t.children[0].offsetWidth + 24;
-    t.scrollBy({ left: dir * card, behavior: "smooth" });
+  const [activeCardIndex, setActiveCardIndex] = useState(0);
+  const goToAdjacentCard = (direction) => {
+    const carouselTrack = track.current;
+    if (!carouselTrack?.children[0]) return;
+    const cardWidthWithGap = carouselTrack.children[0].offsetWidth + 24;
+    carouselTrack.scrollBy({
+      left: direction * cardWidthWithGap,
+      behavior: "smooth",
+    });
   };
-  const onScroll = () => {
-    const t = track.current;
-    if (!t?.children[0]) return;
-    const card = t.children[0].offsetWidth + 24;
-    setI(Math.round(t.scrollLeft / card));
+  const updateActiveCardIndex = () => {
+    const carouselTrack = track.current;
+    if (!carouselTrack?.children[0]) return;
+    const cardWidthWithGap = carouselTrack.children[0].offsetWidth + 24;
+    setActiveCardIndex(
+      Math.round(carouselTrack.scrollLeft / cardWidthWithGap),
+    );
   };
   const arrow =
     `btn grid h-11 w-11 place-items-center rounded-full border text-lg disabled:opacity-30 disabled:hover:transform-none ${focus} ` +
@@ -178,54 +183,54 @@ export default function Carousel({
     <div>
       <div
         ref={track}
-        onScroll={onScroll}
+        onScroll={updateActiveCardIndex}
         className="no-bar flex snap-x snap-mandatory gap-6 overflow-x-auto pb-4 pt-2"
       >
-        {items.map((p) => (
+        {items.map((carouselItem) => (
           <article
-            key={p.title}
+            key={carouselItem.title}
             className={`card w-full min-w-0 shrink-0 snap-start overflow-hidden rounded-2xl border md:w-[calc(50%-12px)]
                 ${dark ? "border-[#EFF3F1]/20 bg-[#EFF3F1]/5" : "border-[rgb(var(--ink)/0.15)] bg-[rgb(var(--card)/0.7)] backdrop-blur"}
                 ${drone ? "bg-linear-to-r from-blue-500/20 via-pink-500/20 to-orange-500/20" : ""}`}
           >
-            {p.url ? (
+            {carouselItem.url ? (
               <a
-                href={p.url}
+                href={carouselItem.url}
                 target="_blank"
                 rel="noopener noreferrer"
-                aria-label={`Abrir ${p.title} no GitHub`}
+                aria-label={`Abrir ${carouselItem.title} no GitHub`}
                 className="block h-full text-inherit"
               >
-                <CardContent item={p} dark={dark} drone={drone} />
+                <CardContent item={carouselItem} dark={dark} drone={drone} />
               </a>
             ) : (
-              <CardContent item={p} dark={dark} drone={drone} />
+              <CardContent item={carouselItem} dark={dark} drone={drone} />
             )}
           </article>
         ))}
       </div>
       <div className="mt-4 flex items-center justify-between">
         <div className="flex gap-2" aria-hidden="true">
-          {items.map((_, k) => (
+          {items.map((item, cardIndex) => (
             <span
-              key={k}
-              className={`h-1.5 rounded-full transition-all duration-300 ${k === i ? "w-8 bg-[rgb(var(--accent))]" : `w-3 ${dark ? "bg-[#EFF3F1]/30" : "bg-[rgb(var(--ink)/0.2)]"}`}`}
+              key={item.title}
+              className={`h-1.5 rounded-full transition-all duration-300 ${cardIndex === activeCardIndex ? "w-8 bg-[rgb(var(--accent))]" : `w-3 ${dark ? "bg-[#EFF3F1]/30" : "bg-[rgb(var(--ink)/0.2)]"}`}`}
             />
           ))}
         </div>
         <div className="flex gap-3">
           <button
             className={`${arrow} cursor-pointer`}
-            onClick={() => go(-1)}
-            disabled={i === 0}
+            onClick={() => goToAdjacentCard(-1)}
+            disabled={activeCardIndex === 0}
             aria-label="Anterior"
           >
             ‹
           </button>
           <button
             className={`${arrow} cursor-pointer`}
-            onClick={() => go(1)}
-            disabled={i >= items.length - 1}
+            onClick={() => goToAdjacentCard(1)}
+            disabled={activeCardIndex >= items.length - 1}
             aria-label="Próximo"
           >
             ›

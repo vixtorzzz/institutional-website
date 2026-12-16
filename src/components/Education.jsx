@@ -1,11 +1,11 @@
-export default function Education({ Section }) {
-  const STUDY = [
+export default function Education({ SectionComponent }) {
+  const educationItems = [
     [
       "Drones e Tecnologias Aplicadas ao Monitoramento Ambiental",
       "Pós-graduação, em andamento - Brasil",
     ],
     [
-      "Inglês como segunda língua (Advanced C1)",
+      "Inglês avançado como segunda língua (C1)",
       "SEDA College, 2025–2026 - Irlanda",
     ],
     [
@@ -17,18 +17,18 @@ export default function Education({ Section }) {
   ];
 
   return (
-    <Section id="formacao" title="Formação">
+    <SectionComponent id="formacao" title="Formação">
       <ul className="divide-y divide-[rgb(var(--ink)/0.15)]">
-        {STUDY.map(([t, s]) => (
+        {educationItems.map(([courseName, institutionAndPeriod]) => (
           <li
-            key={t}
+            key={courseName}
             className="flex flex-wrap justify-between gap-x-6 gap-y-1 px-5 py-4 transition-all duration-300 md:hover:pl-3 hover:text-[rgb(var(--accent))] hover:backdrop-blur-2xl"
           >
-            <span className="font-semibold">{t}</span>
-            <span className="opacity-65">{s}</span>
+            <span className="font-semibold">{courseName}</span>
+            <span className="opacity-65">{institutionAndPeriod}</span>
           </li>
         ))}
       </ul>
-    </Section>
+    </SectionComponent>
   );
 }

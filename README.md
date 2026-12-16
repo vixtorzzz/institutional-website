@@ -1,8 +1,6 @@
 # Institutional Website - Victor Nunes / LoopLab FPV
 
-<p align="center">
-  **Um site institucional moderno, desenvolvido com foco em design, identidade visual e experiência do usuário.**
-</p>
+<p align="center"><strong>Um site institucional moderno, desenvolvido com foco em design, identidade visual e experiência do usuário.</strong></p>
 
 <p align="center">
   <img src="https://img.shields.io/badge/React-2026-61DAFB?style=for-the-badge&logo=react&logoColor=white" alt="React" />
@@ -74,14 +72,13 @@ institutional-website/
 ├── src/
 │   ├── assets/
 │   ├── components/
+│   ├── index.css
 │   ├── App.jsx
 │   └── main.jsx
 ├── index.html
 ├── package.json
 └── vite.config.js
 ```
-
-_Estrutura ilustrativa, sujeita à organização atual dos arquivos._
 
 ## Autor
 
